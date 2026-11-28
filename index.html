@@ -1,0 +1,1778 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123b36">
+<meta name="description" content="2026년 12월 19일 '책 읽는 꼰대들' 독서모임 강의 자료 — 시니어를 위한 피클(Pickle) AI 사용법. 30분 이론 + 실습. 인터넷 없이 열리는 단일 파일입니다.">
+<title>말로 시키면 AI가 대신 해 줍니다 — 시니어를 위한 피클 AI 사용법</title>
+<style>
+  :root{
+    --paper:#fffdf6;
+    --cream:#f4eedd;
+    --deep:#123b36;
+    --deep2:#1b524a;
+    --teal:#0f6a60;
+    --teal-bg:#e7f2ef;
+    --clay:#a8452a;
+    --clay-bg:#fbeee8;
+    --gold:#8a6413;
+    --gold-line:#dcc48a;
+    --gold-bg:#fbf3dd;
+    --ink:#1f1f1b;
+    --muted:#4f4a3e;
+    --line:#ddd3bd;
+    --radius:18px;
+    --shadow:0 1px 2px rgba(18,59,54,.06), 0 10px 24px rgba(18,59,54,.08);
+    --maxw:56rem;
+    --base:20px;
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+
+  html{
+    font-size:var(--base);
+    -webkit-text-size-adjust:100%;
+    scroll-behavior:smooth;
+    scroll-padding-top:5.5rem;
+  }
+
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR","Nanum Gothic",system-ui,-apple-system,sans-serif;
+    font-size:1rem;
+    line-height:1.8;
+    letter-spacing:-0.01em;
+    word-break:keep-all;
+    overflow-wrap:break-word;
+  }
+
+  h1,h2,h3,h4,p,ul,ol,figure,blockquote,dl,dd{margin:0}
+  ul,ol{padding:0;list-style:none}
+  button{font:inherit;color:inherit;cursor:pointer}
+  a{color:var(--teal)}
+
+  :focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+
+  .sr-only{
+    position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+    overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;
+  }
+
+  /* ================= 상단 글씨 크기 조절 바 ================= */
+  .topbar{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(18,59,54,.97);
+    color:#fdf8ec;
+    border-bottom:2px solid var(--gold-line);
+    box-shadow:0 3px 12px rgba(0,0,0,.18);
+  }
+  .topbar-inner{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:.45rem .8rem;
+    display:flex;
+    align-items:center;
+    gap:.6rem 1rem;
+    flex-wrap:wrap;
+  }
+  .brand{
+    font-size:.78rem;
+    line-height:1.4;
+    color:#e6d3a6;
+    letter-spacing:.01em;
+    flex:1 1 8rem;
+    min-width:0;
+  }
+  .fontctl{
+    margin-left:auto;
+    display:flex;
+    align-items:center;
+    gap:.35rem;
+    background:rgba(255,255,255,.10);
+    border:1px solid rgba(220,196,138,.45);
+    border-radius:999px;
+    padding:.2rem .3rem .2rem .65rem;
+  }
+  .fontctl .label{
+    font-size:.72rem;
+    color:#efe3c6;
+    white-space:nowrap;
+  }
+  .fontctl button{
+    min-width:2.7rem;
+    min-height:2.4rem;
+    border-radius:999px;
+    border:1px solid rgba(255,255,255,.35);
+    background:#fdf8ec;
+    color:var(--deep);
+    font-weight:700;
+    font-size:.9rem;
+    line-height:1;
+    padding:0 .3rem;
+  }
+  .fontctl button:active{transform:translateY(1px)}
+  .fontctl button:disabled{opacity:.4;cursor:default}
+  .fontctl button.reset{
+    background:transparent;
+    color:#efe3c6;
+    border-color:rgba(239,227,198,.5);
+    font-weight:500;
+    font-size:.72rem;
+    min-width:auto;
+    padding:0 .55rem;
+  }
+  .pct{
+    font-size:.72rem;
+    color:#cdbf9f;
+    min-width:2.6rem;
+    text-align:center;
+    font-variant-numeric:tabular-nums;
+  }
+
+  /* ================= 표지 ================= */
+  .hero{
+    background:
+      radial-gradient(120% 90% at 85% 0%, rgba(220,196,138,.20) 0%, rgba(220,196,138,0) 58%),
+      linear-gradient(160deg,#17493f 0%,#123b36 55%,#0c2b27 100%);
+    color:#fdf8ec;
+    padding:1.9rem 1.05rem 2.4rem;
+    border-bottom:6px solid var(--gold-line);
+  }
+  .hero-inner{max-width:var(--maxw);margin:0 auto}
+
+  .eyebrow{
+    font-size:.78rem;
+    letter-spacing:.06em;
+    color:#e6d3a6;
+    line-height:1.7;
+  }
+
+  .hero h1{
+    margin-top:.5rem;
+    font-family:"Nanum Myeongjo","Batang","바탕","Apple SD Gothic Neo",serif;
+    font-size:clamp(1.5rem,5.4vw,2.35rem);
+    line-height:1.32;
+    letter-spacing:.005em;
+    font-weight:700;
+  }
+  .hero h1 .accent{color:#f2d79b}
+
+  .hero-sub{
+    margin-top:.75rem;
+    font-size:1rem;
+    line-height:1.7;
+    color:#eadfc8;
+  }
+
+  .hero-line{
+    margin-top:1.3rem;
+    padding-left:.9rem;
+    border-left:4px solid var(--gold-line);
+    font-family:"Nanum Myeongjo","Batang","바탕",serif;
+    font-size:1.05rem;
+    line-height:1.7;
+    color:#f8ecce;
+  }
+
+  .meta{
+    margin-top:1.6rem;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));
+    gap:.55rem;
+  }
+  .meta div{
+    background:rgba(255,255,255,.07);
+    border:1px solid rgba(220,196,138,.35);
+    border-radius:12px;
+    padding:.55rem .7rem;
+    font-size:.85rem;
+    line-height:1.55;
+  }
+  .meta dt{
+    font-size:.7rem;
+    letter-spacing:.06em;
+    color:#d9c79c;
+    margin-bottom:.15rem;
+  }
+  .meta dd{margin:0;color:#fdf8ec;font-weight:600}
+
+  /* ================= 시간 배분 ================= */
+  .timetable{
+    max-width:var(--maxw);
+    margin:1.1rem auto 0;
+    padding:0 1.05rem;
+  }
+  .timetable-inner{
+    background:var(--paper);
+    border:2px solid var(--gold-line);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:.9rem 1rem 1rem;
+  }
+  .timetable h2{
+    font-size:.95rem;
+    color:var(--deep);
+    display:flex;
+    align-items:baseline;
+    gap:.5rem;
+    flex-wrap:wrap;
+  }
+  .timetable h2 .badge{
+    font-size:.7rem;
+    font-weight:700;
+    letter-spacing:.08em;
+    color:#fff;
+    background:var(--teal);
+    border-radius:999px;
+    padding:.1rem .55rem;
+  }
+  .tt-list{
+    margin-top:.6rem;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));
+    gap:.4rem;
+  }
+  .tt-list li{
+    background:#faf6ea;
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:.45rem .6rem;
+    font-size:.8rem;
+    line-height:1.45;
+    display:flex;
+    justify-content:space-between;
+    gap:.5rem;
+    align-items:baseline;
+  }
+  .tt-list li b{color:var(--deep);font-weight:700}
+  .tt-list li .m{
+    flex:0 0 auto;
+    font-size:.72rem;
+    font-weight:700;
+    color:var(--gold);
+    background:var(--gold-bg);
+    border-radius:999px;
+    padding:.05rem .45rem;
+    white-space:nowrap;
+  }
+  .tt-total{
+    margin-top:.55rem;
+    display:flex;
+    flex-wrap:wrap;
+    gap:.4rem;
+    align-items:baseline;
+    font-size:.82rem;
+  }
+  .tt-total .sum{
+    color:var(--deep);
+    font-weight:700;
+    background:var(--teal-bg);
+    border:1px solid #bcdad3;
+    border-radius:999px;
+    padding:.1rem .6rem;
+  }
+  .tt-total .then{
+    color:#6b2a15;
+    background:var(--clay-bg);
+    border:1px solid #e8c4b6;
+    border-radius:999px;
+    padding:.1rem .6rem;
+    font-weight:700;
+  }
+
+  /* ================= 목차 ================= */
+  .toc{
+    max-width:var(--maxw);
+    margin:1.1rem auto 0;
+    padding:0 1.05rem;
+  }
+  .toc-group + .toc-group{margin-top:1rem}
+  .toc h2{
+    font-size:.95rem;
+    color:var(--deep);
+    letter-spacing:.02em;
+    margin-bottom:.55rem;
+    display:flex;
+    align-items:baseline;
+    gap:.5rem;
+    flex-wrap:wrap;
+  }
+  .toc h2 span.part{
+    font-size:.7rem;
+    font-weight:700;
+    letter-spacing:.08em;
+    border-radius:999px;
+    padding:.1rem .55rem;
+  }
+  .toc h2 span.part.theory{background:var(--deep);color:#fdf8ec}
+  .toc h2 span.part.practice{background:var(--clay);color:#fff}
+  .toc ol{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));
+    gap:.5rem;
+  }
+  .toc a{
+    display:flex;
+    align-items:center;
+    gap:.6rem;
+    text-decoration:none;
+    color:var(--ink);
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:.55rem .7rem;
+    font-size:.88rem;
+    line-height:1.45;
+    box-shadow:0 1px 2px rgba(18,59,54,.05);
+  }
+  .toc a:hover{border-color:var(--teal);background:#fff}
+  .toc .n{
+    flex:0 0 auto;
+    width:1.9rem;
+    height:1.9rem;
+    display:grid;
+    place-items:center;
+    border-radius:999px;
+    background:var(--deep);
+    color:#fdf8ec;
+    font-size:.76rem;
+    font-weight:700;
+    font-variant-numeric:tabular-nums;
+  }
+  .toc .practice a .n{background:var(--clay)}
+  .toc .min{
+    margin-left:auto;
+    flex:0 0 auto;
+    font-size:.7rem;
+    color:var(--gold);
+    font-weight:700;
+    white-space:nowrap;
+  }
+
+  /* ================= 본문 ================= */
+  main{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:1.4rem 1.05rem 3.5rem;
+  }
+
+  section{
+    margin-top:2.2rem;
+    scroll-margin-top:5rem;
+  }
+
+  .sec-head{
+    border-top:4px solid var(--deep);
+    padding-top:.8rem;
+    margin-bottom:1rem;
+  }
+  .sec-head.practice{border-top-color:var(--clay)}
+  .sec-num{
+    display:inline-flex;
+    align-items:center;
+    gap:.4rem;
+    font-size:.72rem;
+    font-weight:700;
+    letter-spacing:.12em;
+    color:var(--teal);
+    background:var(--teal-bg);
+    border-radius:999px;
+    padding:.15rem .65rem;
+    margin-bottom:.5rem;
+  }
+  .sec-head.practice .sec-num{color:#fff;background:var(--clay)}
+  .sec-num .time{
+    font-weight:700;
+    letter-spacing:.02em;
+    color:#6b2a15;
+    background:#fff;
+    border-radius:999px;
+    padding:0 .4rem;
+  }
+  h2.sec-title{
+    font-family:"Nanum Myeongjo","Batang","바탕",serif;
+    font-size:clamp(1.2rem,4.2vw,1.6rem);
+    line-height:1.42;
+    color:var(--deep);
+    font-weight:700;
+  }
+  .sec-head.practice h2.sec-title{color:#7c2f18}
+  .lead{
+    margin-top:.55rem;
+    font-size:.95rem;
+    line-height:1.8;
+    color:var(--muted);
+  }
+
+  .card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:1rem 1.05rem;
+    margin-top:.9rem;
+  }
+  .card > h3{
+    font-size:1rem;
+    color:var(--deep);
+    line-height:1.5;
+    margin-bottom:.45rem;
+  }
+  .card p{font-size:.92rem;line-height:1.75}
+  .card p + p{margin-top:.5rem}
+
+  .grid2{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));
+    gap:.7rem;
+  }
+
+  .steps{counter-reset:step;margin-top:.2rem}
+  .steps > li{
+    counter-increment:step;
+    position:relative;
+    padding-left:2.6rem;
+    margin-top:.8rem;
+    font-size:.92rem;
+    line-height:1.75;
+  }
+  .steps > li::before{
+    content:counter(step);
+    position:absolute;
+    left:0;top:.15rem;
+    width:1.9rem;height:1.9rem;
+    display:grid;place-items:center;
+    border-radius:999px;
+    background:var(--gold-bg);
+    border:1px solid var(--gold-line);
+    color:var(--gold);
+    font-weight:700;
+    font-size:.82rem;
+  }
+  .steps strong{color:var(--deep)}
+
+  .dots > li{
+    position:relative;
+    padding-left:1.1rem;
+    margin-top:.4rem;
+    font-size:.92rem;
+    line-height:1.72;
+  }
+  .dots > li::before{
+    content:"";
+    position:absolute;
+    left:.1rem;top:.72em;
+    width:.42rem;height:.42rem;
+    border-radius:999px;
+    background:var(--teal);
+  }
+  .practice .dots > li::before{background:var(--clay)}
+
+  .callout{
+    margin-top:.9rem;
+    border-radius:var(--radius);
+    padding:.8rem .95rem;
+    font-size:.92rem;
+    line-height:1.72;
+    border:1px solid;
+  }
+  .callout .tag{
+    display:inline-block;
+    font-size:.7rem;
+    font-weight:700;
+    letter-spacing:.1em;
+    padding:.1rem .5rem;
+    border-radius:999px;
+    margin-bottom:.35rem;
+  }
+  .callout.tip{background:var(--teal-bg);border-color:#bcdad3;color:#0d3b36}
+  .callout.tip .tag{background:var(--teal);color:#fff}
+  .callout.warn{background:var(--clay-bg);border-color:#e8c4b6;color:#6b2a15}
+  .callout.warn .tag{background:var(--clay);color:#fff}
+  .callout.quote{
+    background:var(--gold-bg);
+    border-color:var(--gold-line);
+    color:#5b430c;
+    font-family:"Nanum Myeongjo","Batang","바탕",serif;
+    font-size:1.02rem;
+    line-height:1.7;
+  }
+
+  /* 낭독용 안내 문구 */
+  .say-loud{
+    margin-top:.9rem;
+    background:#fff;
+    border:2px solid var(--clay);
+    border-radius:var(--radius);
+    padding:.85rem 1rem;
+    font-size:.98rem;
+    line-height:1.8;
+    color:#3a1a0e;
+    position:relative;
+  }
+  .say-loud .who{
+    display:block;
+    font-size:.7rem;
+    font-weight:700;
+    letter-spacing:.1em;
+    color:#fff;
+    background:var(--clay);
+    border-radius:999px;
+    padding:.1rem .55rem;
+    width:fit-content;
+    margin-bottom:.45rem;
+  }
+  .say-loud p{font-family:"Nanum Myeongjo","Batang","바탕",serif;font-size:1rem;line-height:1.8}
+
+  .table-wrap{overflow-x:auto;margin-top:.9rem;-webkit-overflow-scrolling:touch}
+  table{
+    width:100%;
+    border-collapse:collapse;
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:12px;
+    overflow:hidden;
+    font-size:.86rem;
+    line-height:1.6;
+  }
+  th,td{
+    padding:.6rem .7rem;
+    text-align:left;
+    vertical-align:top;
+    border-bottom:1px solid var(--line);
+  }
+  th{
+    background:var(--deep);
+    color:#fdf8ec;
+    font-weight:700;
+    font-size:.82rem;
+    letter-spacing:.02em;
+  }
+  tbody tr:nth-child(even){background:#fbf7ec}
+  tbody tr:last-child td{border-bottom:0}
+  td.k{color:var(--deep);font-weight:700}
+
+  .say{
+    margin-top:.9rem;
+    display:grid;
+    gap:.55rem;
+  }
+  .say .bubble{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-left:5px solid var(--teal);
+    border-radius:14px;
+    padding:.65rem .85rem;
+    font-size:.94rem;
+    line-height:1.65;
+  }
+  .say .bubble b{color:var(--deep)}
+  .say .bubble.bad{border-left-color:var(--clay);background:#fdf4f0}
+  .say .who{
+    display:block;
+    font-size:.72rem;
+    letter-spacing:.06em;
+    color:var(--muted);
+    margin-bottom:.15rem;
+  }
+  .say .bubble .note{display:block;font-size:.86rem;margin-top:.25rem}
+
+  /* 화면 그림 */
+  .figure{
+    margin-top:1rem;
+    background:#eef0e8;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:.9rem .8rem 1rem;
+  }
+  .figure .cap{
+    font-size:.76rem;
+    color:var(--muted);
+    text-align:center;
+    margin-top:.55rem;
+    line-height:1.5;
+  }
+  .phone{
+    max-width:19rem;
+    margin:0 auto;
+    background:var(--paper);
+    border:2px solid #cfc6ae;
+    border-radius:22px;
+    padding:.7rem .6rem .5rem;
+    box-shadow:0 6px 18px rgba(18,59,54,.10);
+  }
+  .phone-top{
+    display:flex;
+    align-items:center;
+    gap:.45rem;
+    padding-bottom:.5rem;
+    border-bottom:1px solid var(--line);
+  }
+  .phone-top .dot{
+    width:1.7rem;height:1.7rem;border-radius:999px;
+    background:var(--teal);color:#fff;
+    display:grid;place-items:center;font-size:.8rem;
+  }
+  .phone-top .nm{font-size:.78rem;font-weight:700;color:var(--deep)}
+  .phone-top .st{font-size:.66rem;color:var(--muted)}
+  .phone-body{
+    padding:.65rem .2rem;
+    display:grid;
+    gap:.4rem;
+  }
+  .phone-body .me,.phone-body .you{
+    max-width:88%;
+    padding:.45rem .6rem;
+    border-radius:12px;
+    font-size:.74rem;
+    line-height:1.5;
+  }
+  .phone-body .me{
+    margin-left:auto;
+    background:var(--deep);
+    color:#fdf8ec;
+    border-bottom-right-radius:4px;
+  }
+  .phone-body .you{
+    background:#eef0e8;
+    color:#2a2a24;
+    border-bottom-left-radius:4px;
+  }
+  .tabbar{
+    display:flex;
+    justify-content:space-between;
+    gap:.2rem;
+    border-top:1px solid var(--line);
+    padding-top:.45rem;
+    margin-top:.3rem;
+  }
+  .tabbar .t{
+    flex:1 1 0;
+    min-width:0;
+    text-align:center;
+    font-size:.6rem;
+    line-height:1.35;
+    color:var(--muted);
+  }
+  .tabbar .t .ic{
+    display:block;
+    font-size:.95rem;
+    line-height:1.2;
+  }
+  .tabbar .t.on{color:var(--deep);font-weight:700}
+  .composer{
+    display:flex;
+    align-items:center;
+    gap:.3rem;
+    margin-top:.3rem;
+    background:#f0ece0;
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:.2rem .3rem;
+    font-size:.68rem;
+    color:#7a7466;
+  }
+  .composer .plus{
+    width:1.5rem;height:1.5rem;border-radius:999px;
+    background:#fff;border:1px solid var(--line);
+    display:grid;place-items:center;color:var(--deep);font-weight:700;
+  }
+  .composer .call{
+    width:1.7rem;height:1.7rem;border-radius:999px;
+    background:var(--teal);color:#fff;
+    display:grid;place-items:center;font-size:.75rem;
+  }
+  .composer .txt{flex:1 1 auto;min-width:0}
+
+  /* ============ 실습 구분 띠 ============ */
+  .divider{
+    margin:2.6rem 0 0;
+    background:linear-gradient(160deg,#a8452a,#7c2f18);
+    color:#fff4ee;
+    border-radius:var(--radius);
+    padding:1.2rem 1.1rem;
+    text-align:center;
+    box-shadow:var(--shadow);
+    scroll-margin-top:5rem;
+  }
+  .divider .k{
+    font-size:.74rem;
+    letter-spacing:.16em;
+    color:#f6cdb9;
+    display:block;
+    margin-bottom:.35rem;
+  }
+  .divider .t{
+    font-family:"Nanum Myeongjo","Batang","바탕",serif;
+    font-size:clamp(1.2rem,4.2vw,1.6rem);
+    line-height:1.4;
+    color:#fff;
+  }
+  .divider .d{
+    margin-top:.5rem;
+    font-size:.88rem;
+    line-height:1.7;
+    color:#fbe3d6;
+  }
+
+  /* ============ 실습 예제 ============ */
+  .stage{
+    margin-top:1rem;
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    overflow:hidden;
+  }
+  .stage-head{
+    background:#f7efe1;
+    border-bottom:1px solid var(--line);
+    padding:.7rem .95rem;
+  }
+  .stage-head h3{
+    font-size:1rem;
+    color:#7c2f18;
+    display:flex;
+    align-items:baseline;
+    gap:.45rem;
+    flex-wrap:wrap;
+  }
+  .stage-head .lvl{
+    font-size:.68rem;
+    font-weight:700;
+    letter-spacing:.1em;
+    color:#fff;
+    background:var(--clay);
+    border-radius:999px;
+    padding:.1rem .5rem;
+  }
+  .stage-head .min{
+    font-size:.72rem;
+    color:var(--gold);
+    background:var(--gold-bg);
+    border-radius:999px;
+    padding:.05rem .45rem;
+    font-weight:700;
+  }
+  .stage-head p{
+    margin-top:.3rem;
+    font-size:.85rem;
+    color:var(--muted);
+    line-height:1.6;
+  }
+  .ex{
+    display:grid;
+    grid-template-columns:2.1rem 1fr;
+    gap:.55rem;
+    padding:.75rem .95rem;
+    border-bottom:1px dashed var(--line);
+  }
+  .ex:last-child{border-bottom:0}
+  .ex .box{
+    width:1.55rem;height:1.55rem;
+    border:2px solid #b9ae95;
+    border-radius:6px;
+    display:grid;place-items:center;
+    font-size:.85rem;
+    color:#8a8270;
+    margin-top:.15rem;
+  }
+  .ex .cmd{
+    font-size:.95rem;
+    line-height:1.6;
+    color:#123b36;
+    background:#f1f6f3;
+    border:1px solid #cbe0d8;
+    border-radius:10px;
+    padding:.35rem .55rem;
+    font-weight:700;
+  }
+  .ex .num{
+    display:inline-block;
+    font-size:.7rem;
+    font-weight:700;
+    color:var(--clay);
+    letter-spacing:.06em;
+    margin-right:.35rem;
+  }
+  .ex .ans{
+    margin-top:.3rem;
+    font-size:.83rem;
+    line-height:1.6;
+    color:#5b5546;
+    padding-left:.15rem;
+  }
+  .ex .ans b{color:var(--teal)}
+
+  /* 도움말 */
+  .help{
+    margin-top:1rem;
+    border:2px solid var(--deep);
+    border-radius:var(--radius);
+    background:var(--paper);
+    padding:.9rem 1rem;
+    box-shadow:var(--shadow);
+  }
+  .help h3{
+    font-size:.98rem;
+    color:var(--deep);
+    margin-bottom:.5rem;
+  }
+  .help dl{margin:0}
+  .help dt{
+    font-size:.9rem;
+    font-weight:700;
+    color:#7c2f18;
+    margin-top:.6rem;
+  }
+  .help dd{
+    margin:.15rem 0 0;
+    font-size:.87rem;
+    line-height:1.7;
+    color:#3d3a31;
+    padding-left:.1rem;
+  }
+
+  /* FAQ */
+  .faq{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:.85rem .95rem;
+    margin-top:.7rem;
+    box-shadow:var(--shadow);
+  }
+  .faq h3{
+    font-size:.95rem;
+    color:var(--deep);
+    line-height:1.55;
+    display:flex;
+    gap:.45rem;
+  }
+  .faq h3 .q{flex:0 0 auto;color:var(--clay);font-weight:700}
+  .faq p{font-size:.9rem;line-height:1.75;margin-top:.35rem}
+
+  /* 강사 소개 */
+  .teacher{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));
+    gap:.7rem;
+    margin-top:.9rem;
+  }
+  .teacher .who{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:.8rem .9rem;
+    box-shadow:var(--shadow);
+  }
+  .teacher .who .nm{
+    font-size:.98rem;
+    font-weight:700;
+    color:var(--deep);
+    line-height:1.5;
+  }
+  .teacher .who .nm small{
+    display:block;
+    font-size:.72rem;
+    font-weight:500;
+    color:var(--muted);
+    letter-spacing:.02em;
+  }
+  .teacher .who ul{margin-top:.45rem}
+  .teacher .who li{
+    font-size:.84rem;
+    line-height:1.65;
+    color:#3d3a31;
+    padding-left:.9rem;
+    position:relative;
+    margin-top:.2rem;
+  }
+  .teacher .who li::before{
+    content:"·";
+    position:absolute;left:.25rem;top:0;
+    color:var(--gold);
+    font-weight:700;
+  }
+
+  /* 마무리 */
+  .closing{
+    margin-top:1.6rem;
+    background:linear-gradient(160deg,#17493f,#0d2c28);
+    color:#fdf8ec;
+    border-radius:var(--radius);
+    border:1px solid #0b2421;
+    box-shadow:var(--shadow);
+    padding:1.4rem 1.1rem;
+    text-align:center;
+  }
+  .closing .big{
+    font-family:"Nanum Myeongjo","Batang","바탕",serif;
+    font-size:clamp(1.15rem,4vw,1.55rem);
+    line-height:1.55;
+    color:#f7e9c9;
+  }
+  .closing .three{
+    margin-top:1.1rem;
+    display:grid;
+    gap:.5rem;
+    text-align:left;
+    max-width:34rem;
+    margin-left:auto;
+    margin-right:auto;
+  }
+  .closing .three div{
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(220,196,138,.3);
+    border-radius:12px;
+    padding:.55rem .75rem;
+    font-size:.9rem;
+    line-height:1.65;
+  }
+  .closing .three b{color:#f2d79b}
+
+  /* 부록 */
+  .appendix{
+    margin-top:2.4rem;
+    border:2px dashed #c9bfa6;
+    border-radius:var(--radius);
+    background:#f9f5e9;
+    padding:1rem 1.05rem;
+  }
+  .appendix h2{font-size:1rem;color:var(--deep);margin-bottom:.4rem}
+  .appendix p{font-size:.85rem;color:var(--muted);line-height:1.7}
+  .appendix table{margin-top:.7rem;font-size:.82rem}
+  .appendix td, .appendix th{padding:.45rem .6rem}
+
+  footer{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:1.6rem 1.05rem 3rem;
+    font-size:.76rem;
+    color:#6b6558;
+    line-height:1.7;
+    border-top:1px solid var(--line);
+    text-align:center;
+  }
+
+  /* ================= 인쇄 ================= */
+  @media print{
+    @page{margin:14mm 12mm}
+    html{font-size:11.5pt}
+    body{background:#fff;color:#000;line-height:1.6}
+    .topbar,.toc,.fontctl{display:none}
+    .hero{
+      background:#fff !important;
+      color:#000;
+      border-bottom:3px solid #000;
+      padding:0 0 1rem;
+    }
+    .hero h1,.hero-sub,.hero-line,.eyebrow{color:#000}
+    .hero-line{border-left:3px solid #000;color:#000}
+    .meta div{background:#fff;border:1px solid #999;color:#000}
+    .meta dd,.meta dt{color:#000}
+    .card,.mission,.faq,.figure,.appendix,.callout,.stage,.help,.timetable-inner,.teacher .who{
+      box-shadow:none;
+      break-inside:avoid;
+      page-break-inside:avoid;
+      border-color:#999;
+      background:#fff !important;
+    }
+    section{break-inside:auto}
+    .sec-head{break-after:avoid}
+    .card > h3,.sec-title,.stage-head,.faq h3{break-after:avoid}
+    .ex{break-inside:avoid;page-break-inside:avoid}
+    table{font-size:9.5pt}
+    th{background:#e8e8e8 !important;color:#000}
+    tbody tr:nth-child(even){background:#fff}
+    .divider,.closing{background:#fff !important;color:#000;border:2px solid #000}
+    .divider .t,.divider .k,.divider .d,.closing .big,.closing .three b{color:#000}
+    .closing .three div{background:#fff;border:1px solid #999}
+    .tabbar .t.on{color:#000}
+    a{color:#000;text-decoration:none}
+    .say .bubble,.ex .cmd{background:#fff}
+    .ex .cmd{border:1px solid #000}
+    .tt-list li{background:#fff}
+  }
+
+  @media (max-width:26rem){
+    .brand{display:none}
+    .fontctl{margin-left:0}
+    .toc ol{grid-template-columns:1fr}
+    .ex{grid-template-columns:1.6rem 1fr;gap:.4rem}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <span class="brand">피클 AI 사용법 · 2026. 12. 19. 독서모임 강의 자료</span>
+    <div class="fontctl" role="group" aria-label="글씨 크기 조절">
+      <span class="label">글씨</span>
+      <button type="button" id="fontDown" aria-label="글씨 작게">가−</button>
+      <span class="pct" id="fontPct" aria-live="polite">100%</span>
+      <button type="button" id="fontUp" aria-label="글씨 크게">가+</button>
+      <button type="button" class="reset" id="fontReset">처음 크기</button>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">책 읽는 꼰대들 · 12월 정기 모임 강의 자료</p>
+    <h1>말로 시키면<br><span class="accent">AI가 대신 해 줍니다</span></h1>
+    <p class="hero-sub">시니어를 위한 피클(Pickle) AI 사용법 — 30분 설명을 듣고, 나머지 시간은 직접 해 봅니다.</p>
+
+    <p class="hero-line">“AI는 어려운 기계가 아니라,<br>내 말을 알아듣는 비서입니다.”</p>
+
+    <dl class="meta">
+      <div>
+        <dt>일시</dt>
+        <dd>2026. 12. 19.(토) 10:00 ~ 13:30</dd>
+      </div>
+      <div>
+        <dt>장소</dt>
+        <dd>판교노인종합복지관 2층 상상교실</dd>
+      </div>
+      <div>
+        <dt>강사</dt>
+        <dd>연작가 차동연 · 현정</dd>
+      </div>
+      <div>
+        <dt>함께하는 곳</dt>
+        <dd>독서 동아리 ‘책 읽는 꼰대들’</dd>
+      </div>
+    </dl>
+  </div>
+</div>
+
+<div class="timetable">
+  <div class="timetable-inner">
+    <h2>오늘의 시간 배분 <span class="badge">이론 30분 + 실습</span></h2>
+    <ol class="tt-list">
+      <li><b>인사 · 소개</b><span class="m">3분</span></li>
+      <li><b>AI 에이전트란</b><span class="m">5분</span></li>
+      <li><b>피클 AI 시작하기</b><span class="m">7분</span></li>
+      <li><b>말로 부탁하는 법</b><span class="m">7분</span></li>
+      <li><b>안전하게 쓰기</b><span class="m">5분</span></li>
+      <li><b>정리</b><span class="m">3분</span></li>
+    </ol>
+    <div class="tt-total">
+      <span class="sum">설명 합계 30분</span>
+      <span class="then">여기서부터는 실습 — 남는 시간 전부</span>
+    </div>
+  </div>
+</div>
+
+<nav class="toc" aria-label="차례">
+  <div class="toc-group">
+    <h2><span class="part theory">1부</span> 이론 30분 — 설명하는 부분</h2>
+    <ol>
+      <li><a href="#s1"><span class="n">1</span>인사와 오늘의 목표<span class="min">3분</span></a></li>
+      <li><a href="#s2"><span class="n">2</span>AI 에이전트란 무엇인가<span class="min">5분</span></a></li>
+      <li><a href="#s3"><span class="n">3</span>피클 AI 소개와 시작하기<span class="min">7분</span></a></li>
+      <li><a href="#s4"><span class="n">4</span>말로 부탁하는 법<span class="min">7분</span></a></li>
+      <li><a href="#s5"><span class="n">5</span>안전하게 쓰는 법<span class="min">5분</span></a></li>
+      <li><a href="#s6"><span class="n">6</span>정리 — 오늘의 세 문장<span class="min">3분</span></a></li>
+    </ol>
+  </div>
+  <div class="toc-group">
+    <h2><span class="part practice">2부</span> 실습 — 직접 해 보는 부분</h2>
+    <ol class="practice">
+      <li><a href="#p0"><span class="n">7</span>여기서부터 실습 — 진행 안내<span class="min">안내</span></a></li>
+      <li><a href="#p1"><span class="n">8</span>1단계 · 그냥 물어보기 (5문제)<span class="min">약 10분</span></a></li>
+      <li><a href="#p2"><span class="n">9</span>2단계 · 시켜 보기 (5문제)<span class="min">약 15분</span></a></li>
+      <li><a href="#p3"><span class="n">10</span>3단계 · 한 번에 여러 개 (4문제)<span class="min">약 15분</span></a></li>
+      <li><a href="#p4"><span class="n">11</span>막혔을 때 보는 도움말<span class="min">수시로</span></a></li>
+      <li><a href="#p5"><span class="n">12</span>함께 풀어 보는 질문<span class="min">남는 시간</span></a></li>
+    </ol>
+  </div>
+</nav>
+
+<main>
+
+<!-- ==================== 1부 이론 ==================== -->
+
+  <!-- 1 -->
+  <section id="s1">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">1장 <span class="time">3분</span></span>인사와 오늘의 목표</h2>
+      <p class="lead">오늘은 많이 외우지 않습니다. 세 가지만 가지고 집에 가시면 됩니다.</p>
+    </div>
+
+    <div class="teacher">
+      <div class="who">
+        <p class="nm">연작가 차동연<small>연작가(차동연) · 강사</small></p>
+        <ul>
+          <li>시니어 대상 AI 활용 특강 진행</li>
+          <li>작은도서관 사서 5년 활동</li>
+          <li>‘책 읽는 꼰대들’ 독서동아리 운영</li>
+        </ul>
+      </div>
+      <div class="who">
+        <p class="nm">현정<small>강사</small></p>
+        <ul>
+          <li>‘책 읽는 꼰대들’ 독서모임 함께 진행</li>
+          <li>오늘 실습 시간에 옆자리를 도와 드립니다</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>오늘 이 세 가지를 해 봅니다</h3>
+      <ul class="steps">
+        <li><strong>피클이 무엇을 해 주는 물건인지</strong> 압니다. — 묻는 기계가 아니라, 부탁하면 해 두는 비서라는 것.</li>
+        <li><strong>내 휴대폰으로 직접 한 번 말을 걸어 봅니다.</strong> — 오늘은 곁에서 도와 드립니다. 틀려도 괜찮습니다.</li>
+        <li><strong>안전하게 쓰는 세 가지 약속</strong>을 기억합니다. — 돈, 남에게 가는 일, 지우는 일.</li>
+      </ul>
+    </div>
+
+    <div class="callout quote">
+      “잘 따라오지 못해도 괜찮습니다. 오늘은 구경만 하셔도 절반은 성공입니다.
+      집에 가서 한 번 더 해 보시면 나머지 절반이 채워집니다.”
+    </div>
+
+    <div class="callout tip">
+      <span class="tag">먼저 알아 두실 것</span>
+      이 자료는 <strong>인터넷이 없어도 열립니다.</strong> 위쪽의 <strong>가− / 가+</strong> 버튼으로 글씨를 편한 크기로 키우실 수 있습니다.
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section id="s2">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">2장 <span class="time">5분</span></span>AI 에이전트란 무엇인가</h2>
+      <p class="lead">뉴스에 자주 나오는 ‘AI 에이전트’. 말은 어렵지만 뜻은 간단합니다. <strong>대신 일해 주는 인공지능</strong>입니다.</p>
+    </div>
+
+    <div class="card">
+      <h3>먼저, AI는 무엇인가</h3>
+      <p><strong>AI(인공지능)</strong>는 사람처럼 말을 알아듣고 글을 쓰는 컴퓨터 프로그램입니다. 요즘 AI는 우리말로 대화하고, 글을 쓰고, 사진을 설명하고, 필요한 것을 찾아 줍니다. 어려운 명령어를 외울 필요가 없습니다. <strong>말로 하면 됩니다.</strong></p>
+    </div>
+
+    <div class="card">
+      <h3>‘에이전트’는 거기에 ‘손발’이 붙은 것입니다</h3>
+      <p>지금까지의 AI는 <strong>물어보면 답을 적어 주는</strong> 데서 멈췄습니다. 에이전트는 한 걸음 더 나아가 <strong>알아서 찾아보고, 정리하고, 예약하고, 전화까지 거는</strong> 일을 합니다.</p>
+
+      <div class="table-wrap">
+        <table>
+          <caption class="sr-only">챗봇과 AI 에이전트의 차이</caption>
+          <thead>
+            <tr>
+              <th scope="col">이런 점이</th>
+              <th scope="col">예전 AI (챗봇)</th>
+              <th scope="col">AI 에이전트 (피클)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="k">내가 하면</td>
+              <td>물어본다</td>
+              <td>부탁한다</td>
+            </tr>
+            <tr>
+              <td class="k">AI가 하면</td>
+              <td>답을 적어 준다</td>
+              <td>알아서 해 둔다</td>
+            </tr>
+            <tr>
+              <td class="k">예를 들면</td>
+              <td>“김치찌개 끓이는 법 알려 줘”</td>
+              <td>“김치찌개 잘하는 집 찾아서<br>내일 저녁 6시에 자리 잡아 줘”</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="callout quote">
+      “비서를 한 사람 들이는 셈입니다.<br>월급도, 출퇴근도 없는 비서입니다.”
+    </div>
+
+    <div class="card">
+      <h3>비서에게 하듯이 말하면 됩니다</h3>
+      <p>비서에게 일을 맡길 때 사무적인 말투를 쓰지 않습니다. “내일 세 시에 병원 좀 잡아 줘” 하면 됩니다. 피클에게도 똑같습니다. <strong>편하게, 우리말로, 하고 싶은 말 그대로</strong> 하시면 됩니다.</p>
+      <p>그리고 비서가 되물을 때가 있습니다. “몇 시로 잡을까요?” 이건 잘못한 것이 아니라 <strong>정확히 하려고 묻는 것</strong>입니다.</p>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section id="s3">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">3장 <span class="time">7분</span></span>피클 AI 소개와 시작하기</h2>
+      <p class="lead">피클은 휴대폰 화면 속에 사는 <strong>작은 캐릭터 비서</strong>입니다. 이름을 붙여 주고, 목소리를 골라 주고, 말을 걸면 대답합니다.</p>
+    </div>
+
+    <div class="figure" role="img" aria-label="피클 앱 화면을 그림으로 설명한 것. 위쪽에 캐릭터와 이름, 가운데 대화, 맨 아래에 네 개의 탭(기본 채팅, 둘러보기, 보관함, 나의 피클)과 입력창, 전화 버튼이 있습니다.">
+      <div class="phone">
+        <div class="phone-top">
+          <span class="dot" aria-hidden="true">ㅇ</span>
+          <span>
+            <span class="nm">영숙 (내 피클)</span><br>
+            <span class="st">일하는 중…</span>
+          </span>
+        </div>
+        <div class="phone-body">
+          <div class="me">오늘 날씨 알려 줘</div>
+          <div class="you">분당은 맑고 낮 기온 4도입니다. 오후에 바람이 차니 외투 챙기세요.</div>
+          <div class="me">고맙다</div>
+        </div>
+        <div class="composer">
+          <span class="plus" aria-hidden="true">+</span>
+          <span class="txt">메시지를 입력하세요</span>
+          <span class="call" aria-hidden="true">☎</span>
+        </div>
+        <div class="tabbar">
+          <span class="t on"><span class="ic" aria-hidden="true">💬</span>기본 채팅</span>
+          <span class="t"><span class="ic" aria-hidden="true">🧭</span>둘러보기</span>
+          <span class="t"><span class="ic" aria-hidden="true">📦</span>보관함</span>
+          <span class="t"><span class="ic" aria-hidden="true">👤</span>나의 피클</span>
+        </div>
+      </div>
+      <p class="cap">그림으로 본 화면 — 맨 아래 네 칸이 탭입니다. 앱을 열면 늘 ‘기본 채팅’에서 시작합니다.</p>
+    </div>
+
+    <div class="card">
+      <h3>화면 맨 아래, 네 개의 탭</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">탭 (아이콘)</th><th scope="col">여기서 하는 일</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="k">기본 채팅 (말풍선)</td><td>피클과 이야기하는 방. 앱을 열면 여기가 열립니다. 부탁은 모두 여기서.</td></tr>
+            <tr><td class="k">둘러보기 (나침반)</td><td>피클이 준비해 둔 <strong>일감 카드</strong>. 마음에 드는 카드의 <strong>‘시작’</strong>을 누르면 그 일이 채팅으로 넘어옵니다.</td></tr>
+            <tr><td class="k">보관함 (상자)</td><td>주고받은 사진과 파일이 날짜별로 모입니다.</td></tr>
+            <tr><td class="k">나의 피클 (사람)</td><td>내 계정과 설정. 사용량 한도, 연결된 앱, 정보 공개 범위, 알림, 화면 설정, 도움말.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>시작하기 — 세 단계</h3>
+      <ul class="steps">
+        <li><strong>앱을 설치합니다.</strong> 아이폰은 앱스토어, 안드로이드폰은 플레이스토어에서 ‘Pickle’ 또는 ‘피클’을 찾아 설치합니다. 지인에게 <strong>초대 링크</strong>를 받으셨다면 그 링크를 눌러 들어가셔도 됩니다.</li>
+        <li><strong>시작합니다.</strong> 화면에 나오는 안내를 따라가면 됩니다. <strong>시작 화면에 나오는 방법 중 편한 것</strong>을 고르시면 됩니다.</li>
+        <li><strong>말을 걸어 봅니다.</strong> 맨 아래 입력창에 글씨로 써도 되고, 입력창이 비어 있을 때 <strong>보내기 버튼 자리에 나타나는 전화 모양 버튼</strong>을 누르면 말로 대화할 수 있습니다.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>이름·목소리·모습 바꾸는 곳</h3>
+      <p>설정을 아무리 뒤져도 안 보이실 수 있습니다. 캐릭터 설정은 <strong>‘나의 피클’ 탭이 아니라 채팅 화면</strong>에 있습니다.</p>
+      <ul class="dots">
+        <li><strong>기본 채팅</strong> 화면 <strong>맨 위</strong>의 <strong>내 캐릭터 그림</strong>을 누릅니다 → 프로필이 열립니다.</li>
+        <li>그 안의 <strong>캐릭터(아바타)</strong>를 한 번 더 누르면 <strong>수정 화면</strong>이 나옵니다.</li>
+        <li>거기서 <strong>이름</strong>, <strong>목소리</strong>, <strong>모습 변경하기</strong>, <strong>말투 변경하기</strong>를 고릅니다.</li>
+        <li>같은 프로필 화면에 <strong>한 일</strong>, <strong>예약한 작업</strong>, <strong>함께한 추억</strong>도 나란히 있습니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section id="s4">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">4장 <span class="time">7분</span></span>말로 부탁하는 법</h2>
+      <p class="lead">잘 통하는 부탁에는 공통점이 있습니다. 딱 세 가지만 넣으면 됩니다.</p>
+    </div>
+
+    <div class="card">
+      <h3>좋은 부탁의 세 가지 — 무엇을 · 언제 · 어떻게</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">무엇을</th><th scope="col">언제</th><th scope="col">어떻게</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>일정 잡기 / 예약 / 찾아보기 / 글 써 주기</td>
+              <td>다음 주 화요일 오후 3시 / 내일 아침 / 매주 목요일</td>
+              <td>달력에 / 전화로 / 세 줄로 / 큰 글씨로</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="say">
+      <div class="bubble bad">
+        <span class="who">아쉬운 부탁</span>
+        <b>“병원”</b>
+        <span class="note">→ 어느 병원인지, 언제인지 몰라 되묻습니다. 나쁜 말은 아니지만 한 번 더 주고받아야 합니다.</span>
+      </div>
+      <div class="bubble">
+        <span class="who">좋은 부탁</span>
+        <b>“다음 주 화요일 오후 3시에 병원 가는 일정을 달력에 잡아 줘.”</b>
+        <span class="note">→ 무엇을(병원 일정), 언제(화요일 오후 3시), 어떻게(달력에)가 다 들어 있습니다.</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>이런 부탁을 할 수 있습니다</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">하고 싶은 일</th><th scope="col">이렇게 말해 보세요</th></tr></thead>
+          <tbody>
+            <tr><td class="k">일정·할 일</td><td>“12월 19일 오전 10시에 독서모임 잡아 줘.”</td></tr>
+            <tr><td class="k">전화 대행</td><td>“○○식당에 전화해서 내일 저녁 6시에 네 명 자리 잡아 줘.”</td></tr>
+            <tr><td class="k">찾아보기</td><td>“이번 주말 분당 날씨 알려 줘.” “가까운 병원 찾아 줘.”</td></tr>
+            <tr><td class="k">사진·서류</td><td>“이 사진에 뭐가 있는지 알려 줘.” (+ 사진 첨부)</td></tr>
+            <tr><td class="k">글 써 주기</td><td>“모임 회원들께 보낼 안내 문자 초안 써 줘.”</td></tr>
+            <tr><td class="k">매일 챙기기</td><td>“매일 아침 7시에 오늘 날씨와 일정 알려 줘.”</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>사진이나 서류를 맡길 때는 입력창 옆 <strong>+</strong> 버튼을 누르면 <strong>사진</strong>, <strong>카메라</strong>, <strong>파일</strong>이 나옵니다.</p>
+    </div>
+
+    <div class="card">
+      <h3>이렇게 하시면 더 잘 됩니다</h3>
+      <ul class="dots">
+        <li><strong>짧아도 되고 길어도 됩니다.</strong> “날씨” 한 마디도 되고, 길게 설명하셔도 됩니다. 다만 <strong>한 번에 한 가지</strong>씩 부탁하시면 훨씬 정확합니다.</li>
+        <li><strong>틀리면 ‘아니야, 다시’라고 하세요.</strong> “그게 아니라”, “다시 말해 줄래” 모두 괜찮습니다.</li>
+        <li><strong>되묻는 것은 정상입니다.</strong> “몇 시로 할까요?” 하고 물어보면 그때 답해 주시면 됩니다.</li>
+        <li><strong>모르면 모른다고 합니다.</strong> “확실하지 않습니다”라고 하면 그 말을 믿으시고 다른 곳에 확인하세요.</li>
+        <li><strong>말로 할 때는 천천히, 또박또박.</strong> 조용한 곳에서 입 가까이 대고 말하세요.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section id="s5">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">5장 <span class="time">5분</span></span>안전하게 쓰는 법</h2>
+      <p class="lead">좋은 비서에게도 ‘이건 내 허락 없이는 하지 마’ 하는 선이 있습니다. 피클에도 똑같이 정해 두었습니다.</p>
+    </div>
+
+    <div class="card">
+      <h3>세 가지 약속</h3>
+      <ul class="steps">
+        <li><strong>비밀번호와 주민등록번호는 채팅에 쓰지 않습니다.</strong> 채팅창은 편지와 같습니다. 그런 것은 앱이 따로 물어보는 화면에서만 넣으세요.</li>
+        <li><strong>돈이 나가는 일, 남에게 가는 일, 지우는 일은 내 승인을 거칩니다.</strong> 결제, 예약금, 전화, 문자, 메일, 삭제 — 이런 일은 피클이 먼저 확인을 받습니다. <strong>확인 화면이 뜨면 반드시 읽어 보시고</strong> 누르세요.</li>
+        <li><strong>이상하면 “이거 왜 필요해?”라고 물어보세요.</strong> 피클은 이유를 설명해야 합니다. 설명이 이해되지 않으면 하지 않으셔도 됩니다.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>내 이야기가 어디까지 나가는지 정하기</h3>
+      <p><strong>나의 피클 탭 → 정보 공개 범위 설정</strong>에서 정합니다. 사람마다 다르게 정할 수 있습니다.</p>
+      <ul class="dots">
+        <li><strong>전부 공유하는 사이</strong> — 가족처럼 가까운 사람</li>
+        <li><strong>친한 사이</strong> · <strong>알고 지내는 사이</strong> · <strong>처음 보는 사이</strong></li>
+        <li><strong>누구에게도 말하지 않는 것</strong> — 어떤 경우에도 전하지 않을 내용</li>
+      </ul>
+      <p>연락처에 사람을 추가할 때 그 사람의 <strong>정보 공개 범위</strong>를 정하게 되어 있습니다. 처음에는 <strong>낮은 단계</strong>로 두시고, 믿는 분에게만 넓히시면 됩니다.</p>
+    </div>
+
+    <div class="card">
+      <h3>실수로 시켰을 때</h3>
+      <ul class="dots">
+        <li>확인 화면이 떠 있으면 <strong>취소</strong>를 누르면 됩니다.</li>
+        <li>이미 시작된 일은 <strong>“잠깐, 멈춰 줘”</strong>라고 말해 보세요.</li>
+        <li>무슨 일을 하고 있는지는 <strong>채팅 맨 위 내 캐릭터 → 한 일</strong>에서 보고 <strong>취소</strong>할 수 있습니다.</li>
+        <li>이미 <strong>상대방에게 간 전화나 문자는 되돌릴 수 없습니다.</strong> 그래서 승인 전에 한 번 더 읽는 것이 중요합니다.</li>
+      </ul>
+    </div>
+
+    <div class="callout warn">
+      <span class="tag">주의</span>
+      <strong>가족이나 지인을 사칭하는 메시지</strong>가 옵니다. 피클이 돈을 보내 달라거나 비밀번호를 물어보는 일은 없습니다. 그런 말이 나오면 그것은 피클이 아닙니다. 바로 끄시고 알려 주세요.
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section id="s6">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">6장 <span class="time">3분</span></span>정리 — 오늘의 세 문장</h2>
+      <p class="lead">여기까지가 설명입니다. 이 세 문장만 남으시면 오늘은 충분합니다.</p>
+    </div>
+
+    <div class="closing">
+      <p class="big">“AI는 어려운 게 아니라,<br>말로 부탁하는 비서입니다.”</p>
+      <div class="three">
+        <div><b>하나.</b> 피클은 물어보는 기계가 아니라, 부탁하면 해 두는 비서입니다.</div>
+        <div><b>둘.</b> <b>무엇을·언제·어떻게</b>, 세 가지만 넣어 말하면 잘 통합니다.</div>
+        <div><b>셋.</b> <b>돈·남에게 가는 일·지우는 일</b>은 내 승인 없이는 하지 않습니다.</div>
+      </div>
+    </div>
+  </section>
+
+<!-- ==================== 2부 실습 ==================== -->
+
+  <div class="divider" id="p0">
+    <span class="k">30분 설명 끝 · 여기서부터 실습</span>
+    <p class="t">이제 여러분 차례입니다</p>
+    <p class="d">휴대폰을 꺼내고, 옆자리와 짝을 지어 주세요. 잘못해도 아무 일도 일어나지 않습니다.</p>
+  </div>
+
+  <section id="p0b" class="practice">
+    <div class="stage">
+      <div class="stage-head">
+        <h3><span class="lvl">실습 안내</span>시작하기 전에 <span class="min">3분</span></h3>
+        <p>진행자가 아래 문구를 그대로 읽어 주세요.</p>
+      </div>
+      <div class="say-loud" style="margin:.9rem">
+        <span class="who">진행자 낭독</span>
+        <p>“이제부터는 제가 설명하지 않습니다. 여러분이 직접 해 보시는 시간입니다.
+        준비물은 휴대폰 한 대뿐입니다. 피클 앱을 열고, 맨 아래 첫 번째 ‘기본 채팅’ 화면까지 와 주세요.
+        문제는 쉬운 것부터 세 단계로 준비했습니다. 한 문제에 2~3분이면 충분합니다.
+        <strong>틀려도 아무 일도 일어나지 않습니다.</strong> 마음껏 눌러 보세요.
+        막히시면 손을 들어 주세요. 제가 옆으로 가겠습니다.”</p>
+      </div>
+      <div class="ex" style="border-bottom:0">
+        <div class="box" aria-hidden="true">☐</div>
+        <div>
+          <p class="cmd">준비 확인 — 앱 열기 · ‘기본 채팅’ 화면 · 입력창 보이기</p>
+          <p class="ans">옆자리와 서로 화면을 한 번씩 보여 주고, 준비되면 손을 들어 주세요.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout tip">
+      <span class="tag">이렇게 진행합니다</span>
+      한 문제를 한꺼번에 같이 하지 않고, <strong>각자 자기 속도로</strong> 합니다.
+      다 하신 분은 다음 문제로, 막히신 분은 <strong>11장 도움말</strong>을 보시거나 손을 들어 주세요.
+      시간이 남으면 <strong>자기만의 질문</strong>을 하나 만들어 보시는 것이 가장 좋습니다.
+      <br>
+      오늘 나눠 드리는 <strong>실습지(2장)</strong>에 같은 문제와 ☐ 표시가 있습니다. 손에 들고 따라 하시면 됩니다.
+    </div>
+  </section>
+
+  <!-- 1단계 -->
+  <section id="p1" class="practice">
+    <div class="sec-head practice">
+      <h2 class="sec-title"><span class="sec-num">8장 <span class="time">약 10분</span></span>1단계 · 그냥 물어보기</h2>
+      <p class="lead">틀려도 아무 일도 일어나지 않는 질문입니다. 편하게 말해 보세요.</p>
+    </div>
+
+    <div class="say-loud">
+      <span class="who">진행자 낭독</span>
+      <p>“첫 단계는 그냥 물어보는 것입니다. 오늘 날씨처럼, 답이 오면 ‘아, 이렇게 대답하는구나’ 하고 보시면 됩니다.
+      다섯 문제 중에 두 개만 해 보셔도 좋습니다.”</p>
+    </div>
+
+    <div class="stage">
+      <div class="stage-head">
+        <h3><span class="lvl">1단계</span>그냥 물어보기 <span class="min">문제 5개</span></h3>
+        <p>말로 하셔도 되고, 입력창에 그대로 쓰셔도 됩니다. 해 보신 문제는 ☐에 표시하세요.</p>
+      </div>
+
+      <div class="ex">
+        <div class="box" aria-hidden="true">☐</div>
+        <div>
+          <p class="cmd"><span class="num">1</span>“오늘 날씨 어때?”</p>
+          <p class="ans"><b>이런 답이 오면 잘된 것 —</b> 오늘 기온과 하늘 상태를 알려 주고, 옷차림까지 한마디 덧붙입니다.</p>
+        </div>
+      </div>
+      <div class="ex">
+        <div class="box" aria-hidden="true">☐</div>
+        <div>
+          <p class="cmd"><span class="num">2</span>“내일 분당 날씨 알려 줘”</p>
+          <p class="ans"><b>이런 답이 오면 잘된 것 —</b> 내일 날씨와 비 소식, 우산이 필요한지까지 알려 줍니다.</p>
+        </div>
+      </div>
+      <div class="ex">
+        <div class="box" aria-hidden="true">☐</div>
+        <div>
+          <p class="cmd"><span class="num">3</span>“가까운 병원 찾아 줘”</p>
+          <p class="ans"><b>이런 답이 오면 잘된 것 —</b> 어느 동네인지 물어보거나, 가까운 병원 몇 곳과 위치·진료 시간을 알려 줍니다.</p>
+        </div>
+      </div>
+      <div class="ex">
+        <div class="box" aria-hidden="true">☐</div>
+        <div>
+          <p class="cmd"><span class="num">4</span>“요즘 뉴스에서 제일 큰 일이 뭐야?”</p>
+          <p class="ans"><b>이런 답이 오면 잘된 것 —</b> 오늘의 주요 뉴스를 두세 줄로 짧게 정리해 줍니다.</p>
+        </div>
+      </div>
+      <div class="ex">
+        <div class="box" aria-hidden="true">☐</div>
+        <div>
+          <p class="cmd"><span class="num">5</span>“김치찌개 끓이는 법 알려 줘”</p>
+          <p class="ans"><b>이런 답이 오면 잘된 것 —</b> 재료와 순서를 차례대로 알려 줍니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2단계 -->
+  <section id="p2" class="practice">
+    <div class="sec-head practice">
+      <h2 class="sec-title"><span class="sec-num">9장 <span class="time">약 15분</span></span>2단계 · 시켜 보기</h2>
+      <p class="lead">이제 실제로 무언가를 맡깁니다. 일정을 잡고, 알림을 맞추고, 사진을 보여 줍니다.</p>
+    </div>
+
+    <div class="say-loud">
+      <span class="who">진행자 낭독</span>
+      <p>“두 번째 단계는 시키는 것입니다. 무엇을·언제·어떻게, 세 가지를 넣어 말해 보세요.
+      일정이 잡히면 달력 앱에서도 한 번 확인해 보시고, 잘못 잡혔으면 ‘아니야, 다시’라고 하시면 됩니다.”</p>
+    </div>
+
+    <div class="stage">
+      <div class="stage-head">
+        <h3><span class="lvl">2단계</span>시켜 보기 <span class="min">문제 5개</span></h3>
+        <p>하나에 2~3분이면 끝납니다. 마음에 안 들면 다시 시키시면 됩니다.</p>
+      </div>
+
+      <div class="ex">
+        <div class="box" aria-hidden="true">☐</div>
+        <div>
+          <p class="cmd"><span class="num">1</span>“12월 19일 오후 2시에 치과 일정 잡아 줘”</p>
+          <p class="ans"><b>이런 답이 오면 잘된 것 —</b> 달력에 일정을 넣고, 잡힌 날짜와 시간을 다시 확인해 줍니다.</p>
+        </div>
+      </div>
+      <div class="ex">
+        <div class="box" aria-hidden="true">☐</div>
+        <div>
+          <p class="cmd"><span class="num">2</span>“내일 아침 8시에 약 먹기 알림 맞춰 줘”</p>
+          <p class="ans"><b>이런 답이 오면 잘된 것 —</b> 정해진 때 알려 주는 일로 등록합니다. 약 이름 같은 개인적인 내용은 말하지 않으셔도 됩니다.</p>
+        </div>
+      </div>
+      <div class="ex">
+        <div class="box" aria-hidden="true">☐</div>
+        <div>
+          <p class="cmd"><span class="num">3</span>“이번 주 토요일 오전 10시에 독서모임 잡아 줘”</p>
+          <p class="ans"><b>이런 답이 오면 잘된 것 —</b> 달력에 넣고, 같은 시간에 다른 일이 있는지도 알려 줍니다.</p>
+        </div>
+      </div>
+      <div class="ex">
+        <div class="box" aria-hidden="true">☐</div>
+        <div>
+          <p class="cmd"><span class="num">4</span>“○○식당에 전화해서 내일 저녁 6시에 네 명 자리 잡아 줘”</p>
+          <p class="ans"><b>이런 답이 오면 잘된 것 —</b> 전화하기 전에 내용을 확인받고, 통화가 끝나면 결과를 알려 줍니다. (○○에는 집 근처 식당 이름을 넣어 보세요.)</p>
+        </div>
+      </div>
+      <div class="ex">
+        <div class="box" aria-hidden="true">☐</div>
+        <div>
+          <p class="cmd"><span class="num">5</span>사진을 붙이고 “이 사진에 뭐가 있는지 알려 줘”</p>
+          <p class="ans"><b>이런 답이 오면 잘된 것 —</b> 입력창 옆 <b>+</b> → <b>사진</b>에서 고른 뒤, 사진 속 사물과 상황을 설명해 줍니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3단계 -->
+  <section id="p3" class="practice">
+    <div class="sec-head practice">
+      <h2 class="sec-title"><span class="sec-num">10장 <span class="time">약 15분</span></span>3단계 · 한 번에 여러 개</h2>
+      <p class="lead">조건을 하나 더 붙여 봅니다. “이것도 하고, 저것도 해 줘” — 비서에게 하듯이.</p>
+    </div>
+
+    <div class="say-loud">
+      <span class="who">진행자 낭독</span>
+      <p>“세 번째 단계는 조금 어렵습니다. 한 번에 두 가지를 부탁하는 것입니다.
+      잘 안 되면 ‘아니야, 하나씩 다시’라고 하시면 됩니다. 오늘 꼭 해 보셔야 하는 것은 아닙니다 — 구경만 하셔도 좋습니다.”</p>
+    </div>
+
+    <div class="stage">
+      <div class="stage-head">
+        <h3><span class="lvl">3단계</span>한 번에 여러 개 <span class="min">문제 4개</span></h3>
+        <p>두 가지를 이어서 말해 보세요. 피클이 순서대로 처리합니다.</p>
+      </div>
+
+      <div class="ex">
+        <div class="box" aria-hidden="true">☐</div>
+        <div>
+          <p class="cmd"><span class="num">1</span>“이번 주 금요일 오후에 딸한테 전화할 일정 잡고, 30분 전에 알려 줘”</p>
+          <p class="ans"><b>이런 답이 오면 잘된 것 —</b> 일정을 잡고, 그 30분 전에 알려 주는 것까지 한 번에 맡깁니다.</p>
+        </div>
+      </div>
+      <div class="ex">
+        <div class="box" aria-hidden="true">☐</div>
+        <div>
+          <p class="cmd"><span class="num">2</span>“내일 서울 가는 길 알려 주고, 몇 시에 나가야 하는지도 알려 줘”</p>
+          <p class="ans"><b>이런 답이 오면 잘된 것 —</b> 가는 방법과 함께 집에서 나설 시간을 계산해 알려 줍니다.</p>
+        </div>
+      </div>
+      <div class="ex">
+        <div class="box" aria-hidden="true">☐</div>
+        <div>
+          <p class="cmd"><span class="num">3</span>“이번 주말 분당 날씨 알려 주고, 주말에 입을 옷도 추천해 줘”</p>
+          <p class="ans"><b>이런 답이 오면 잘된 것 —</b> 주말 날씨와 그에 맞는 옷차림을 함께 알려 줍니다.</p>
+        </div>
+      </div>
+      <div class="ex">
+        <div class="box" aria-hidden="true">☐</div>
+        <div>
+          <p class="cmd"><span class="num">4</span>안내문 사진을 붙이고 “세 줄로 요약하고, 큰 글씨로 다시 보여 줘”</p>
+          <p class="ans"><b>이런 답이 오면 잘된 것 —</b> 요약과 함께 읽기 쉬운 큰 글씨본을 만들어 줍니다.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout tip">
+      <span class="tag">더 해 보기</span>
+      시간이 남으면 <strong>내 생활에 필요한 질문</strong>을 하나 만들어 보세요.
+      “다음 주 화요일 탁구 시간에 비 오는지 알려 줘”처럼, <strong>내 일정과 날씨를 함께</strong> 물어보면 감이 잡힙니다.
+    </div>
+  </section>
+
+  <!-- 도움말 -->
+  <section id="p4" class="practice">
+    <div class="sec-head practice">
+      <h2 class="sec-title"><span class="sec-num">11장</span>막혔을 때 보는 도움말</h2>
+      <p class="lead">실습 중에 가장 많이 나오는 일곱 가지입니다. 옆자리와 같이 보셔도 좋습니다.</p>
+    </div>
+
+    <div class="help">
+      <h3>이럴 때는 이렇게</h3>
+      <dl>
+        <dt>보내기를 눌렀는데 아무 일도 안 일어나요</dt>
+        <dd>입력창을 한 번 눌러 커서가 깜박이는지 확인하고, 다시 적은 뒤 <strong>보내기(↑)</strong>를 누릅니다. 인터넷이 끊겼는지도 확인해 보세요.</dd>
+
+        <dt>말을 못 알아들어요</dt>
+        <dd>조용한 곳에서, 입 가까이 대고, <strong>한 번에 한 가지</strong>만 말해 보세요. 그래도 안 되면 <strong>글씨로</strong> 적으시면 됩니다.</dd>
+
+        <dt>“그건 할 수 없어요”라고 해요</dt>
+        <dd>그것도 정답입니다. 피클이 못 하는 일을 억지로 하는 것보다 낫습니다. 말을 바꿔 보시고, 안 되면 넘어가세요.</dd>
+
+        <dt>답이 영어로 나와요</dt>
+        <dd>“<strong>우리말로 다시 말해 줘</strong>”라고 하시면 됩니다.</dd>
+
+        <dt>잘못 시켜 버렸어요</dt>
+        <dd>확인 화면이 떠 있으면 <strong>취소</strong>. 이미 시작됐으면 “<strong>잠깐, 멈춰 줘</strong>”라고 말합니다. 채팅 맨 위 캐릭터 → <strong>한 일</strong>에서 취소할 수도 있습니다.</dd>
+
+        <dt>화면이 멈췄어요</dt>
+        <dd>앱을 완전히 껐다가 다시 열어 보세요. 그래도 안 되면 그대로 두고 <strong>손을 들어</strong> 주세요.</dd>
+
+        <dt>로그인을 하라고 해요</dt>
+        <dd>옆자리나 진행자에게 보여 주세요. <strong>비밀번호는 채팅창에 적지 않습니다.</strong></dd>
+      </dl>
+    </div>
+
+    <div class="callout warn">
+      <span class="tag">실습 중 꼭 지켜 주세요</span>
+      실습에서는 <strong>실제 돈이 나가는 일</strong>(결제, 예약금)과 <strong>실제로 전화·문자가 나가는 일</strong>은 하지 않습니다.
+      확인 화면이 나오면 <strong>취소</strong>를 눌러 주세요. 연습은 연습으로 끝내는 것이 안전합니다.
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="p5" class="practice">
+    <div class="sec-head practice">
+      <h2 class="sec-title"><span class="sec-num">12장</span>함께 풀어 보는 질문</h2>
+      <p class="lead">실습을 하다 보면 자연스럽게 나오는 질문들입니다.</p>
+    </div>
+
+    <div class="faq">
+      <h3><span class="q">Q.</span> 돈은 얼마나 내나요?</h3>
+      <p>지금은 <strong>따로 돈을 내고 사는 요금제가 없습니다.</strong> 대신 <strong>하루에 쓸 수 있는 사용량 한도</strong>가 있고, 그 한도는 <strong>매일 새벽 4시에 새로 채워집니다.</strong> 오늘 얼마나 썼는지는 <strong>나의 피클 탭 맨 위 ‘일일 사용량 한도’</strong>에서 보실 수 있습니다. 한도를 다 썼을 때는 <strong>초기화 티켓</strong>으로 이어서 쓸 수 있고, 친구를 초대하면 티켓을 받을 수 있습니다.</p>
+    </div>
+
+    <div class="faq">
+      <h3><span class="q">Q.</span> 가족에게도 쓸 수 있나요?</h3>
+      <p>네. 다만 앱에는 <strong>사람끼리 채팅하는 기능이 없습니다.</strong> 대신 가족이 피클을 쓰고 내 <strong>연락처</strong>에 있으면, 내 피클이 그분의 피클과 이야기해서 전해 줍니다. 초대는 <strong>메뉴 → 연락처 → 초대장 공유하기</strong>로 하시면 됩니다.</p>
+    </div>
+
+    <div class="faq">
+      <h3><span class="q">Q.</span> 어떤 휴대폰에서 되나요?</h3>
+      <p>아이폰과 안드로이드폰 모두 됩니다. 컴퓨터(웹)에서는 아직 되지 않습니다. 글씨가 작으면 <strong>나의 피클 → 화면 및 디자인</strong>에서 크게 하실 수 있습니다.</p>
+    </div>
+
+    <div class="faq">
+      <h3><span class="q">Q.</span> 대화 내용이 남나요?</h3>
+      <p>사진과 파일은 <strong>보관함</strong>에 남고, 대화는 <strong>검색</strong>으로 찾으실 수 있습니다. 다른 사람에게 내 이야기가 보이는 것은 <strong>정보 공개 범위 설정</strong>에 따릅니다. 개인적인 내용은 채팅에 적지 않으시는 것이 가장 안전합니다.</p>
+    </div>
+
+    <div class="faq">
+      <h3><span class="q">Q.</span> 오늘 배운 걸 잊어버리면 어떡하죠?</h3>
+      <p>이 자료와 <strong>실습 예제 종이</strong>를 가지고 가세요. 집에서 <strong>1단계 문제부터</strong> 다시 해 보시면 됩니다. 모르면 다음 모임에서 물어보세요.</p>
+    </div>
+  </section>
+
+  <div class="callout quote" style="margin-top:2rem;text-align:center">
+    “오늘 네 문제 중에 하나만 성공하셔도,<br>집에 가서 혼자 또 하실 수 있습니다. 그게 오늘의 목적입니다.”
+  </div>
+
+  <!-- 부록 -->
+  <aside class="appendix" aria-label="강사용 진행 안내">
+    <h2>부록 · 강사용 진행 순서(안)</h2>
+    <p>이 부분은 청중에게 보이지 않아도 됩니다. <strong>설명 30분</strong>은 아래대로 맞추고, <strong>남는 시간은 전부 실습</strong>에 쓰시면 됩니다.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">시간</th><th scope="col">내용</th><th scope="col">자료</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>10:00–10:03</td><td>인사 · 강사 소개 · 오늘의 목표</td><td>1장</td></tr>
+          <tr><td>10:03–10:08</td><td>AI 에이전트란 (챗봇과의 차이, 비서 비유)</td><td>2장</td></tr>
+          <tr><td>10:08–10:15</td><td>피클 소개, 네 개의 탭, 시작하기, 이름·목소리</td><td>3장</td></tr>
+          <tr><td>10:15–10:22</td><td>말로 부탁하는 법 (3요소, 좋은 예·아쉬운 예)</td><td>4장</td></tr>
+          <tr><td>10:22–10:27</td><td>안전하게 쓰기 (세 약속, 공개 범위, 실수했을 때)</td><td>5장</td></tr>
+          <tr><td>10:27–10:30</td><td>정리 — 오늘의 세 문장</td><td>6장</td></tr>
+          <tr><td>10:30~</td><td><strong>실습</strong> — 준비 3분, 1단계 10분, 2단계 15분, 3단계 15분. 남는 시간은 질문·개별 도움</td><td>7–12장</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:.7rem">※ 이 자료의 앱 설명은 현재 피클 앱 화면을 기준으로 하였습니다. 앱이 바뀌면 화면 위치가 달라질 수 있으니, 강의 전날 한 번 열어 확인하시면 좋습니다.</p>
+  </aside>
+
+</main>
+
+<footer>
+  2026년 12월 19일 ‘책 읽는 꼰대들’ 독서모임 강의 자료 · 강사 연작가 차동연 · 현정<br>
+  인터넷 없이 열리는 파일입니다. 위쪽 <strong>가− / 가+</strong>로 글씨 크기를 바꾸실 수 있고, 그 크기는 다음에 열 때도 그대로 기억됩니다.
+</footer>
+
+<script>
+(function () {
+  var KEY = "pickle-lecture-fontsize";
+  var MIN = 18, MAX = 40, STEP = 2, DEF = 20;
+  var root = document.documentElement;
+  var pct = document.getElementById("fontPct");
+  var down = document.getElementById("fontDown");
+  var up = document.getElementById("fontUp");
+  var reset = document.getElementById("fontReset");
+  var current = DEF;
+
+  function read() {
+    try {
+      var v = parseInt(window.localStorage.getItem(KEY), 10);
+      if (!isNaN(v) && v >= MIN && v <= MAX) { return v; }
+    } catch (e) {}
+    return DEF;
+  }
+
+  function paint() {
+    root.style.fontSize = current + "px";
+    var p = Math.round((current / DEF) * 100);
+    pct.textContent = p + "%";
+    down.disabled = current <= MIN;
+    up.disabled = current >= MAX;
+  }
+
+  function save() {
+    try { window.localStorage.setItem(KEY, String(current)); } catch (e) {}
+  }
+
+  function set(px) {
+    current = Math.min(MAX, Math.max(MIN, px));
+    paint();
+    save();
+  }
+
+  down.addEventListener("click", function () { set(current - STEP); });
+  up.addEventListener("click", function () { set(current + STEP); });
+  reset.addEventListener("click", function () { set(DEF); });
+
+  document.addEventListener("keydown", function (e) {
+    if (!(e.altKey || e.ctrlKey)) { return; }
+    if (e.key === "+" || e.key === "=") { e.preventDefault(); set(current + STEP); }
+    if (e.key === "-" || e.key === "_") { e.preventDefault(); set(current - STEP); }
+    if (e.key === "0") { e.preventDefault(); set(DEF); }
+  });
+
+  current = read();
+  paint();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123b36">
+<meta name="description" content="2026년 12월 19일 '책 읽는 꼰대들' 피클 AI 강의 실습 예제 — 인쇄해서 나눠 주는 실습지. A4 세로 2장.">
+<title>피클 AI 실습 예제 — 2026. 12. 19.</title>
+<style>
+  :root{
+    --ink:#111;
+    --line:#8c8578;
+    --soft:#575245;
+    --deep:#123b36;
+    --clay:#8f3a20;
+    --paper:#fff;
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:#e8e4d8;
+    color:var(--ink);
+    font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR","Nanum Gothic",system-ui,-apple-system,sans-serif;
+    font-size:12pt;
+    line-height:1.42;
+    letter-spacing:-0.01em;
+    word-break:keep-all;
+    overflow-wrap:break-word;
+  }
+  h1,h2,h3,p,ul,ol,dl,dd{margin:0}
+  ul,ol{padding:0;list-style:none}
+
+  .screen-note{
+    max-width:210mm;
+    margin:0 auto;
+    padding:10mm 6mm 0;
+    font-size:10pt;
+    line-height:1.6;
+    color:#2f2c25;
+  }
+  .screen-note b{color:var(--deep)}
+  .screen-note .btn{
+    display:inline-block;
+    margin-top:2mm;
+    padding:2mm 4mm;
+    background:var(--deep);
+    color:#fff;
+    border:0;
+    border-radius:2mm;
+    font:inherit;
+    font-size:10pt;
+    font-weight:700;
+    cursor:pointer;
+  }
+
+  .sheet{
+    width:210mm;
+    min-height:297mm;
+    margin:6mm auto;
+    padding:11mm 10mm 8mm;
+    background:var(--paper);
+    box-shadow:0 2px 10px rgba(0,0,0,.16);
+    display:flex;
+    flex-direction:column;
+  }
+
+  /* ---------- 머리 ---------- */
+  .head{
+    border-bottom:2.2pt solid var(--deep);
+    padding-bottom:2.6mm;
+    margin-bottom:2.4mm;
+  }
+  .head .org{
+    font-size:8.5pt;
+    letter-spacing:.05em;
+    color:var(--soft);
+    line-height:1.4;
+  }
+  .head h1{
+    font-size:17pt;
+    line-height:1.32;
+    color:var(--deep);
+    margin-top:.8mm;
+    letter-spacing:-.02em;
+  }
+  .head .sub{
+    font-size:9.8pt;
+    color:var(--soft);
+    margin-top:.8mm;
+  }
+  .head .row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:1.5mm 7mm;
+    margin-top:2mm;
+    font-size:9.5pt;
+    color:var(--soft);
+  }
+  .head .row .fill{
+    min-width:40mm;
+    border-bottom:.9pt solid #555;
+    display:inline-block;
+    height:4.4mm;
+  }
+
+  /* ---------- 단계 ---------- */
+  .stage{margin-top:3mm}
+  .stage-title{
+    display:flex;
+    align-items:center;
+    gap:2.5mm;
+    border-left:3.5pt solid var(--clay);
+    background:#f2efe6;
+    padding:1.4mm 2.5mm;
+    break-after:avoid;
+    page-break-after:avoid;
+  }
+  .stage-title .lvl{
+    flex:0 0 auto;
+    font-size:8.5pt;
+    font-weight:700;
+    letter-spacing:.05em;
+    color:#fff;
+    background:var(--clay);
+    padding:.6mm 2mm;
+    border-radius:1mm;
+  }
+  .stage-title h2{
+    font-size:12.5pt;
+    line-height:1.28;
+    color:var(--deep);
+  }
+  .stage-title .note{
+    margin-left:auto;
+    flex:0 0 auto;
+    font-size:8.4pt;
+    color:var(--soft);
+  }
+  .stage-lead{
+    font-size:10pt;
+    color:var(--soft);
+    margin:1.2mm 0 .4mm;
+    break-after:avoid;
+  }
+
+  /* ---------- 문제 ---------- */
+  .q{
+    display:flex;
+    gap:2.5mm;
+    padding:1.8mm 0 1.6mm;
+    border-bottom:.6pt dashed var(--line);
+    break-inside:avoid;
+    page-break-inside:avoid;
+  }
+  .q:last-child{border-bottom:0}
+  .q .box{
+    flex:0 0 auto;
+    width:4.6mm;
+    height:4.6mm;
+    border:1pt solid #3f3f3f;
+    margin-top:1.2mm;
+  }
+  .q .body{flex:1 1 auto;min-width:0}
+  .q .no{
+    font-size:9pt;
+    font-weight:700;
+    color:var(--clay);
+    margin-right:1.2mm;
+  }
+  .q .cmd{
+    font-size:13pt;
+    line-height:1.42;
+    font-weight:700;
+    color:#0d2b27;
+  }
+  .q .ans{
+    font-size:10pt;
+    line-height:1.45;
+    color:#33302a;
+    margin-top:.6mm;
+  }
+  .q .ans b{color:#0d5c53;font-weight:700}
+
+  /* ---------- 도움말 ---------- */
+  .help{
+    margin-top:3.4mm;
+    border:1.4pt solid var(--deep);
+    padding:2.2mm 2.8mm;
+    break-inside:avoid;
+    page-break-inside:avoid;
+  }
+  .help h2{
+    font-size:12pt;
+    color:var(--deep);
+    margin-bottom:1.2mm;
+  }
+  .help dl{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:1mm 5mm;
+  }
+  .help .item{break-inside:avoid}
+  .help dt{
+    font-size:10pt;
+    font-weight:700;
+    color:#7c2f18;
+    line-height:1.35;
+  }
+  .help dd{
+    font-size:9.6pt;
+    line-height:1.4;
+    color:#33302a;
+    margin:.2mm 0 0;
+  }
+  .help dd b{color:#0d2b27}
+
+  /* ---------- 내 질문 ---------- */
+  .mine{
+    margin-top:3.2mm;
+    border-top:1.4pt solid var(--deep);
+    padding-top:2.2mm;
+    break-inside:avoid;
+  }
+  .mine h2{font-size:12pt;color:var(--deep)}
+  .mine p{font-size:9.8pt;color:var(--soft);margin-top:.6mm}
+  .mine .line{
+    border-bottom:.7pt solid #777;
+    height:8mm;
+    margin-top:3mm;
+  }
+
+  .warnbar{
+    margin-top:2.8mm;
+    background:#f8ece7;
+    border:1pt solid #c99a86;
+    padding:1.8mm 2.4mm;
+    font-size:9.2pt;
+    line-height:1.42;
+    color:#6b2a15;
+    break-inside:avoid;
+  }
+
+  .foot{
+    margin-top:auto;
+    padding-top:2.4mm;
+    border-top:.6pt solid var(--line);
+    display:flex;
+    justify-content:space-between;
+    gap:3mm;
+    font-size:8pt;
+    color:#575245;
+  }
+  .foot .pg{white-space:nowrap}
+
+  /* ---------- 인쇄 ---------- */
+  @page{size:A4 portrait;margin:10mm}
+  @media print{
+    body{background:#fff;font-size:13pt}
+    .screen-note{display:none}
+    .sheet{
+      width:auto;
+      min-height:0;
+      margin:0;
+      padding:0;
+      box-shadow:none;
+      page-break-after:always;
+    }
+    .sheet:last-of-type{page-break-after:auto}
+    .q .cmd{color:#000}
+    .q .ans b{color:#000}
+    .stage-title{background:#f1f1f1}
+    .head h1{color:#000}
+    .help{border-color:#000}
+    .warnbar{background:#fff}
+  }
+
+  @media (max-width:215mm){
+    .sheet{width:auto;min-height:0;margin:0 0 4mm;padding:8mm 6mm}
+    .help dl{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<div class="screen-note">
+  <b>인쇄 안내 —</b> A4 세로 2장입니다. 인쇄 대화상자에서 <b>여백 ‘기본(또는 없음)’</b>, <b>축소/확대 100%</b>, <b>머리글·바닥글 끄기</b>로 두시면 그대로 나옵니다. 참석자 10명이면 10부를 뽑으시면 됩니다.
+  <br>
+  <button type="button" class="btn" onclick="window.print()">이 실습지 인쇄하기</button>
+</div>
+
+<!-- ==================== 1쪽 ==================== -->
+<section class="sheet">
+  <div class="head">
+    <p class="org">책 읽는 꼰대들 · 12월 정기 모임 · 시니어를 위한 피클(Pickle) AI 사용법</p>
+    <h1>실습 예제 — 말로 시켜 보기</h1>
+    <p class="sub">2026. 12. 19.(토) · 판교노인종합복지관 2층 상상교실 · 강사 연작가 차동연 · 현정</p>
+    <div class="row">
+      <span>이름 <span class="fill"></span></span>
+      <span>해 본 문제 <span class="fill" style="min-width:14mm"></span> / 10</span>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="stage-title">
+      <span class="lvl">1단계</span>
+      <h2>그냥 물어보기</h2>
+      <span class="note">문제 5개 · 2분씩</span>
+    </div>
+    <p class="stage-lead">틀려도 아무 일도 일어나지 않습니다. 편하게 말해 보세요.</p>
+
+    <div class="q">
+      <div class="box" aria-hidden="true"></div>
+      <div class="body">
+        <p class="cmd"><span class="no">1</span>“오늘 날씨 어때?”</p>
+        <p class="ans"><b>이런 답이 오면 잘된 것</b> — 오늘 기온과 하늘 상태, 옷차림까지 알려 줍니다.</p>
+      </div>
+    </div>
+
+    <div class="q">
+      <div class="box" aria-hidden="true"></div>
+      <div class="body">
+        <p class="cmd"><span class="no">2</span>“내일 분당 날씨 알려 줘”</p>
+        <p class="ans"><b>이런 답이 오면 잘된 것</b> — 내일 날씨와 비 소식, 우산이 필요한지 알려 줍니다.</p>
+      </div>
+    </div>
+
+    <div class="q">
+      <div class="box" aria-hidden="true"></div>
+      <div class="body">
+        <p class="cmd"><span class="no">3</span>“가까운 병원 찾아 줘”</p>
+        <p class="ans"><b>이런 답이 오면 잘된 것</b> — 어느 동네인지 묻거나, 가까운 병원 몇 곳과 위치·진료 시간을 알려 줍니다.</p>
+      </div>
+    </div>
+
+    <div class="q">
+      <div class="box" aria-hidden="true"></div>
+      <div class="body">
+        <p class="cmd"><span class="no">4</span>“요즘 뉴스에서 제일 큰 일이 뭐야?”</p>
+        <p class="ans"><b>이런 답이 오면 잘된 것</b> — 오늘의 주요 뉴스를 두세 줄로 정리해 줍니다.</p>
+      </div>
+    </div>
+
+    <div class="q">
+      <div class="box" aria-hidden="true"></div>
+      <div class="body">
+        <p class="cmd"><span class="no">5</span>“김치찌개 끓이는 법 알려 줘”</p>
+        <p class="ans"><b>이런 답이 오면 잘된 것</b> — 재료와 순서를 차례대로 알려 줍니다.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="stage-title">
+      <span class="lvl">2단계</span>
+      <h2>시켜 보기</h2>
+      <span class="note">문제 5개 · 3분씩</span>
+    </div>
+    <p class="stage-lead">무엇을·언제·어떻게, 세 가지를 넣어 말해 보세요.</p>
+
+    <div class="q">
+      <div class="box" aria-hidden="true"></div>
+      <div class="body">
+        <p class="cmd"><span class="no">6</span>“12월 19일 오후 2시에 치과 일정 잡아 줘”</p>
+        <p class="ans"><b>이런 답이 오면 잘된 것</b> — 달력에 넣고, 잡힌 날짜와 시간을 다시 확인해 줍니다.</p>
+      </div>
+    </div>
+
+    <div class="q">
+      <div class="box" aria-hidden="true"></div>
+      <div class="body">
+        <p class="cmd"><span class="no">7</span>“내일 아침 8시에 약 먹기 알림 맞춰 줘”</p>
+        <p class="ans"><b>이런 답이 오면 잘된 것</b> — 정해진 때 알려 주는 일로 등록합니다. 약 이름은 말하지 않으셔도 됩니다.</p>
+      </div>
+    </div>
+
+    <div class="q">
+      <div class="box" aria-hidden="true"></div>
+      <div class="body">
+        <p class="cmd"><span class="no">8</span>“이번 주 토요일 오전 10시에 독서모임 잡아 줘”</p>
+        <p class="ans"><b>이런 답이 오면 잘된 것</b> — 달력에 넣고, 같은 시간에 다른 일이 있는지도 알려 줍니다.</p>
+      </div>
+    </div>
+
+    <div class="q">
+      <div class="box" aria-hidden="true"></div>
+      <div class="body">
+        <p class="cmd"><span class="no">9</span>“○○식당에 전화해서 내일 저녁 6시에 네 명 자리 잡아 줘”</p>
+        <p class="ans"><b>이런 답이 오면 잘된 것</b> — 전화 전에 내용을 확인받고, 통화가 끝나면 결과를 알려 줍니다. ○○에는 집 근처 식당 이름을 넣어 보세요.</p>
+      </div>
+    </div>
+
+    <div class="q">
+      <div class="box" aria-hidden="true"></div>
+      <div class="body">
+        <p class="cmd"><span class="no">10</span>사진을 붙이고 “이 사진에 뭐가 있는지 알려 줘”</p>
+        <p class="ans"><b>이런 답이 오면 잘된 것</b> — 입력창 옆 <b>+</b> → <b>사진</b>에서 고른 뒤, 사진 속 사물과 상황을 설명해 줍니다.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>해 보신 문제는 왼쪽 ☐에 표시하세요. 잘 안 되면 넘어가셔도 됩니다.</span>
+    <span class="pg">1 / 2</span>
+  </div>
+</section>
+
+<!-- ==================== 2쪽 ==================== -->
+<section class="sheet">
+  <div class="head">
+    <p class="org">책 읽는 꼰대들 · 12월 정기 모임 · 시니어를 위한 피클(Pickle) AI 사용법</p>
+    <h1>실습 예제 — 3단계와 도움말</h1>
+    <p class="sub">2026. 12. 19.(토) · 강사 연작가 차동연 · 현정</p>
+    <div class="row">
+      <span>이름 <span class="fill"></span></span>
+      <span>해 본 문제 <span class="fill" style="min-width:14mm"></span> / 4</span>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="stage-title">
+      <span class="lvl">3단계</span>
+      <h2>한 번에 여러 개</h2>
+      <span class="note">문제 4개 · 3분씩</span>
+    </div>
+    <p class="stage-lead">두 가지를 이어서 부탁해 봅니다. 잘 안 되면 “아니야, 하나씩 다시”라고 하세요.</p>
+
+    <div class="q">
+      <div class="box" aria-hidden="true"></div>
+      <div class="body">
+        <p class="cmd"><span class="no">11</span>“이번 주 금요일 오후에 딸한테 전화할 일정 잡고, 30분 전에 알려 줘”</p>
+        <p class="ans"><b>이런 답이 오면 잘된 것</b> — 일정을 잡고, 30분 전에 알려 주는 것까지 한 번에 맡깁니다.</p>
+      </div>
+    </div>
+
+    <div class="q">
+      <div class="box" aria-hidden="true"></div>
+      <div class="body">
+        <p class="cmd"><span class="no">12</span>“내일 서울 가는 길 알려 주고, 몇 시에 나가야 하는지도 알려 줘”</p>
+        <p class="ans"><b>이런 답이 오면 잘된 것</b> — 가는 방법과 함께, 집에서 나설 시간을 계산해 알려 줍니다.</p>
+      </div>
+    </div>
+
+    <div class="q">
+      <div class="box" aria-hidden="true"></div>
+      <div class="body">
+        <p class="cmd"><span class="no">13</span>“이번 주말 분당 날씨 알려 주고, 주말에 입을 옷도 추천해 줘”</p>
+        <p class="ans"><b>이런 답이 오면 잘된 것</b> — 주말 날씨와 그에 맞는 옷차림을 함께 알려 줍니다.</p>
+      </div>
+    </div>
+
+    <div class="q">
+      <div class="box" aria-hidden="true"></div>
+      <div class="body">
+        <p class="cmd"><span class="no">14</span>안내문 사진을 붙이고 “세 줄로 요약하고, 큰 글씨로 다시 보여 줘”</p>
+        <p class="ans"><b>이런 답이 오면 잘된 것</b> — 요약과 함께, 읽기 쉬운 큰 글씨본을 만들어 줍니다.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="mine">
+    <h2>내가 만든 질문</h2>
+    <p>내 생활에 필요한 질문을 하나 적어 보세요. 옆자리와 바꿔 해 봐도 좋습니다.</p>
+    <div class="line"></div>
+  </div>
+
+  <div class="help">
+    <h2>막혔을 때 — 이렇게 하세요</h2>
+    <dl>
+      <div class="item">
+        <dt>보내기를 눌렀는데 아무 일도 안 일어나요</dt>
+        <dd>입력창을 눌러 커서가 깜박이는지 확인하고, 다시 적은 뒤 <b>보내기(↑)</b>를 누릅니다. 인터넷 연결도 확인하세요.</dd>
+      </div>
+      <div class="item">
+        <dt>말을 못 알아들어요</dt>
+        <dd>조용한 곳에서 <b>한 번에 한 가지</b>만, 입 가까이 대고 말해 보세요. 그래도 안 되면 <b>글씨로</b> 적으세요.</dd>
+      </div>
+      <div class="item">
+        <dt>“그건 할 수 없어요”라고 해요</dt>
+        <dd>그것도 정답입니다. 말을 바꿔 보시고, 안 되면 넘어가세요.</dd>
+      </div>
+      <div class="item">
+        <dt>답이 영어로 나와요</dt>
+        <dd>“<b>우리말로 다시 말해 줘</b>”라고 하시면 됩니다.</dd>
+      </div>
+      <div class="item">
+        <dt>잘못 시켜 버렸어요</dt>
+        <dd>확인 화면이 떠 있으면 <b>취소</b>. 이미 시작됐으면 “<b>잠깐, 멈춰 줘</b>”라고 말합니다. 채팅 맨 위 캐릭터 → <b>한 일</b>에서도 취소할 수 있습니다.</dd>
+      </div>
+      <div class="item">
+        <dt>화면이 멈췄어요</dt>
+        <dd>앱을 완전히 껐다가 다시 열어 보세요. 그래도 안 되면 <b>손을 들어</b> 주세요.</dd>
+      </div>
+      <div class="item">
+        <dt>로그인을 하라고 해요</dt>
+        <dd>진행자에게 보여 주세요. <b>비밀번호는 채팅창에 적지 않습니다.</b></dd>
+      </div>
+      <div class="item">
+        <dt>집에서 다시 해 보고 싶어요</dt>
+        <dd>1단계 1번 “오늘 날씨 어때?”부터 다시 해 보세요. 그 한 문제면 충분합니다.</dd>
+      </div>
+    </dl>
+  </div>
+
+  <div class="warnbar">
+    <b>실습 중 꼭 지켜 주세요 —</b> 연습에서는 실제 <b>돈이 나가는 일</b>(결제·예약금)과 실제로 <b>전화·문자가 나가는 일</b>은 하지 않습니다. 확인 화면이 나오면 <b>취소</b>를 눌러 주세요.
+  </div>
+
+  <div class="foot">
+    <span>피클 AI 실습 예제 · 2026. 12. 19. · 책 읽는 꼰대들</span>
+    <span class="pg">2 / 2</span>
+  </div>
+</section>
+
+</body>
+</html>
